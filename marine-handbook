@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>كتيب مجلة البحوث العلمية البحرية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{margin:0;font-family:"Simplified Arabic",Tahoma,sans-serif;background:#f9fcfd;color:#222;line-height:1.9}
+    header{background:#004c70;color:#fff;text-align:center;padding:1.3rem;position:relative}
+    header h1{margin:0;font-size:1.8rem}
+    .pdf-btn{position:absolute;top:1rem;left:1rem;background:#ffbf00;color:#000;padding:.6rem 1rem;border-radius:4px;font-weight:bold;cursor:pointer;text-decoration:none}
+    .pdf-btn:hover{background:#e6ac00}
+    #container{display:flex;min-height:100vh}
+    nav{min-width:260px;background:#00384f;color:#fff;padding:1rem}
+    nav h2{font-size:1.1rem;color:#ffbf00;margin-top:0}
+    nav a{display:block;color:#fff;text-decoration:none;padding:.6rem .4rem;border-radius:4px;transition:.3s}
+    nav a:hover,nav a.active{background:#006b97}
+    main{flex:1;padding:2rem;background:#fff;overflow-y:auto}
+    section{display:none;max-width:950px;margin:auto}
+    section.active{display:block}
+    h2{border-right:5px solid #0077a3;padding-right:.5rem;color:#004c70}
+    h3{color:#006b97;margin-top:1rem}
+    footer{text-align:center;background:#004c70;color:#fff;padding:1rem;font-size:.9rem}
+.cover {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:90vh;
+  padding:2rem;
+  color:#fff;
+  background:linear-gradient(135deg, #003350, #0077a3); /* تدرج أزرق يعكس البحر */
+  border:none;
+}
+.cover h1{font-size:2.8rem;margin-bottom:1rem;color:#ffde59}
+.cover h2{font-size:1.5rem;margin-bottom:.5rem;color:#e0f7ff}
+.cover p{color:#f2f2f2}    /* تبويبات الملحق */
+    .tabs {margin-top:1rem;}
+    .tab-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+    .tab-buttons button{flex:1;background:#eee;border:1px solid #ccc;padding:.6rem;cursor:pointer;border-radius:4px}
+    .tab-buttons button.active{background:#004c70;color:#fff;border-color:#004c70}
+    .tab-content{display:none;border:1px solid #ccc;padding:1rem;border-radius:6px;background:#fafafa}
+    .tab-content.active{display:block}
+    /* زر رفع الملف */
+    input[type="file"] {display:none;}
+    .file-label {display:inline-block;background:#004c70;color:#fff;padding:.5rem 1rem;
+      border-radius:6px;cursor:pointer;font-size:.95rem;margin-top:.5rem;transition:background .3s;}
+    .file-label:hover {background:#006b97;}
+    @media print{
+      nav,.pdf-btn,footer,header{display:none}
+      section{display:block !important;margin:2rem 0}
+      main{padding:0}
+      .cover{page-break-after:always}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>مجلة البحوث العلمية البحرية</h1>
+  <p>اللائحة والسياسات وإرشادات النشر والنماذج الرسمية</p>
+  <a href="javascript:window.print()" class="pdf-btn">📄 طباعة / حفظ PDF</a>
+</header>
+
+<!-- الغلاف -->
+<section class="cover" id="cover">
+  <h1>مجلة البحوث العلمية البحرية</h1>
+  <h2>الكتيب الرسمي المفصل</h2>
+  <p>© 2025 – الهيئة العامة للمساحة والمعلومات الجيومكانية<br>بالتعاون مع جامعة الملك عبد الله للعلوم والتقنية</p>
+</section>
+
+<div id="container">
+  <!-- الفهرس -->
+  <nav>
+    <h2>📑 المحتويات</h2>
+    <a href="#" onclick="showSection(event,'intro')">1. المقدمة</a>
+    <a href="#" onclick="showSection(event,'about')">2. التعريف بالمجلة</a>
+    <a href="#" onclick="showSection(event,'objectives')">3. الأهداف</a>
+    <a href="#" onclick="showSection(event,'scope')">4. النطاق</a>
+    <a href="#" onclick="showSection(event,'governance')">5. الحوكمة والتحرير</a>
+    <a href="#" onclick="showSection(event,'ethics')">6. مدونة السلوك والأخلاقيات</a>
+    <a href="#" onclick="showSection(event,'publications')">7. أنواع المنشورات</a>
+    <a href="#" onclick="showSection(event,'authorship')">8. سياسة التأليف والمساهمات</a>
+    <a href="#" onclick="showSection(event,'peerreview')">9. نظام التحكيم العلمي</a>
+    <a href="#" onclick="showSection(event,'standards')">10. المعايير الدولية والفهرسة</a>
+    <a href="#" onclick="showSection(event,'fees')">11. السياسات المالية</a>
+    <a href="#" onclick="showSection(event,'appendix')">12. الملحق – النماذج الرسمية</a>
+  </nav>
+
+  <!-- المحتوى -->
+  <main>
+    <!-- 1. المقدمة -->
+    <section id="intro">
+      <h2>1. المقدمة</h2>
+      <p>مجلة البحوث العلمية البحرية تهدف إلى أن تكون منصة أكاديمية متخصصة لنشر الأبحاث الأصيلة والمحكّمة في مجالات علوم وقانون البحار والمحيطات.</p>
+      <p>هذه اللائحة تؤكد التزام المجلة بالمعايير الدولية للنشر العلمي، بما يشمل:</p>
+      <ul>
+        <li>COPE – Committee on Publication Ethics: Core Practices (2017)، المرجعية الأشهر لقواعد السلوك في النشر.</li>
+        <li>ICMJE – International Committee of Medical Journal Editors: Recommendations (2022)، التي تحدد شروط التأليف والنشر.</li>
+        <li>TOP Guidelines – Transparency and Openness Promotion (2015)، لتعزيز الشفافية وإتاحة البيانات.</li>
+        <li>DOAJ – Directory of Open Access Journals: Criteria، لضمان مطابقة متطلبات المجلات المفتوحة.</li>
+        <li>Clarivate & Scopus: Journal Indexing Criteria، معايير الفهرسة الدولية.</li>
+      </ul>
+    </section>
+
+    <!-- 2. التعريف بالمجلة -->
+    <section id="about">
+      <h2>2. التعريف بالمجلة</h2>
+      <ul>
+        <li>الاسم: مجلة البحوث العلمية البحرية.</li>
+        <li>الجهة المصدرة: الهيئة العامة للمساحة والمعلومات الجيومكانية بالتعاون مع جامعة الملك عبد الله للعلوم والتقنية.</li>
+        <li>اللجنة المشرفة: اللجنة الاستشارية للبحوث العلمية البحرية.</li>
+        <li>الدورية: نصف سنوية.</li>
+        <li>اللغة: ثنائية (العربية – الإنجليزية).</li>
+        <li>الوصول: مفتوح (CC BY 4.0) + نموذج هجين.</li>
+      </ul>
+      <p>📌 مرجع: DOAJ – Best Practice for Open Access Journals</p>
+    </section>
+
+    <!-- 3. الأهداف -->
+    <section id="objectives">
+      <h2>3. الأهداف</h2>
+      <ul>
+        <li>نشر أبحاث أصيلة عالية الجودة تُسهم في المعرفة البحرية.</li>
+        <li>دعم النزاهة والأمانة العلمية وفق معايير COPE – ICMJE – TOP – DOAJ.</li>
+        <li>تعزيز المعرفة المفتوحة (Open Science).</li>
+        <li>المساهمة في تحقيق أهداف التنمية المستدامة للأمم المتحدة، خاصة SDG 14 – الحياة تحت الماء.</li>
+        <li>توفير مرجعية موثوقة لصانعي القرار والباحثين.</li>
+      </ul>
+      <p>📌 مرجع: United Nations, SDG 14</p>
+    </section>
+
+    <!-- 4. النطاق -->
+    <section id="scope">
+      <h2>4. النطاق</h2>
+      <p>تشمل تخصصات متعددة، منها:</p>
+      <ul>
+        <li>علوم البحار والمحيطات (Marine Science, Oceanography).</li>
+        <li>القانون البحري والسياسات البحرية (Maritime Law & Policy).</li>
+        <li>الأحياء البحرية والتنوع البيولوجي (Marine Biodiversity).</li>
+        <li>التلوث البحري وإدارة النظم البيئية (Marine Pollution Management).</li>
+        <li>مصائد الأسماك والإدارة المستدامة (Fisheries Management).</li>
+        <li>الشعب المرجانية والحياة الفطرية (Coral Reefs & Marine Wildlife).</li>
+        <li>التغيرات المناخية وأثرها على البحار (Climate Change & Marine Impact).</li>
+        <li>الرصد البحري والاستشعار عن بعد (Remote Sensing & Marine Observation).</li>
+      </ul>
+      <p>📌 مراجع: Marine Pollution Bulletin (Elsevier)، ICES Journal of Marine Science (Oxford)</p>
+    </section>
+
+    <!-- 5. الحوكمة والتحرير -->
+    <section id="governance">
+      <h2>5. الحوكمة والتحرير</h2>
+      <ul>
+        <li>رئيس التحرير: مسؤول عن الرؤية الاستراتيجية.</li>
+        <li>نائب الرئيس: يتابع العمل التحريري اليومي.</li>
+        <li>مجلس التحرير: يضم خبراء متنوعين تخصصيًا وجغرافيًا.</li>
+        <li>اللجان الاستشارية: تقدم دعماً تخصصياً نوعياً.</li>
+      </ul>
+      <p>📌 مرجع: COPE – Editors’ Code of Conduct</p>
+    </section>
+
+    <!-- 6. مدونة السلوك والأخلاقيات -->
+    <section id="ethics">
+      <h2>6. مدونة السلوك والأخلاقيات</h2>
+      <p>المجلة تعتمد بشكل كامل على COPE Core Practices وتشمل:</p>
+      <ul>
+        <li>النزاهة العلمية: الأبحاث يجب أن تكون أصيلة وموثوقة.</li>
+        <li>منع الانتحال: باستخدام برمجيات متخصصة (iThenticate / Turnitin).</li>
+        <li>تضارب المصالح: إلزام جميع الأطراف بالإفصاح الكامل.</li>
+        <li>التصحيح والسحب: نشر تصحيحات أو سحب مقالات عند الحاجة.</li>
+        <li>التعامل مع الشكاوى: وفق COPE Flowcharts.</li>
+      </ul>
+    </section>
+
+    <!-- 7. أنواع المنشورات -->
+    <section id="publications">
+      <h2>7. أنواع المنشورات المقبولة</h2>
+      <ul>
+        <li>بحث أصيل (Original Research).</li>
+        <li>مقالات المراجعة (Review Articles).</li>
+        <li>رسائل علمية قصيرة (Short Communications).</li>
+        <li>مقالات مترجمة.</li>
+        <li>سياسات ولوائح وأنظمة بحرية.</li>
+        <li>تقارير وتوصيات مؤتمرات علمية.</li>
+        <li>عروض ومراجعات كتب.</li>
+      </ul>
+      <p>📌 مرجع: Scopus – Content Policy</p>
+    </section>
+
+    <!-- 8. سياسة التأليف -->
+    <section id="authorship">
+      <h2>8. سياسة التأليف والمساهمات</h2>
+      <ul>
+        <li>ICMJE: التأليف فقط لمن شارك بدور جوهري.</li>
+        <li>إلزام جميع المؤلفين بامتلاك ORCID.</li>
+        <li>توثيق المساهمات بنظام CRediT Taxonomy (Conceptualization – Methodology – Analysis – Writing – Funding...).</li>
+        <li>منع "التأليف الشرفي".</li>
+      </ul>
+      <p>📌 مراجع: ICMJE Recommendations, CRediT Taxonomy</p>
+    </section>
+
+    <!-- 9. التحكيم العلمي -->
+    <section id="peerreview">
+      <h2>9. نظام التحكيم العلمي</h2>
+      <ul>
+        <li>اعتماد Double-Blind Peer Review.</li>
+        <li>كل بحث يخضع لمراجعين على الأقل.</li>
+        <li>المعايير: الأصالة، جودة المنهجية، وضوح النتائج، القيمة العلمية.</li>
+        <li>المراجعين يلتزمون بسياسة تضارب المصالح.</li>
+      </ul>
+      <p>📌 مرجع: Elsevier – Peer Review Policy</p>
+    </section>
+
+    <!-- 10. المعايير -->
+    <section id="standards">
+      <h2>10. المعايير الدولية والفهرسة</h2>
+      <ul>
+        <li>الالتزام بمتطلبات COPE, ICMJE, CRediT, TOP Guidelines.</li>
+        <li>متطلبات DOAJ: استقلال التحرير، سياسة مالية واضحة، ترخيص CC.</li>
+        <li>متطلبات Scopus & Clarivate: انتظام الصدور، تنوع هيئة التحرير، مراجعة علمية دقيقة، وضوح أخلاقيات النشر.</li>
+      </ul>
+    </section>
+
+    <!-- 11. السياسات المالية -->
+    <section id="fees">
+      <h2>11. السياسات المالية</h2>
+      <ul>
+        <li>النشر المفتوح (Open Access): برسوم APC شفافة.</li>
+        <li>إعفاءات/تخفيضات: متاحة للباحثين من دول أو مؤسسات محدود الموارد.</li>
+        <li>النشر الهجين (Hybrid): خيار بين الوصول المفتوح برسوم أو النشر بنسخة اشتراك.</li>
+      </ul>
+      <p>📌 مرجع: Springer Nature – OA Policies</p>
+    </section>
+
+    <!-- 12. الملحق -->
+    <section id="appendix">
+      <h2>12. الملحق – النماذج الرسمية</h2>
+      <div class="tabs">
+        <div class="tab-buttons">
+          <button onclick="openTab(event,'conflict')" class="active">📝 تضارب المصالح</button>
+          <button onclick="openTab(event,'credit')">👥 أدوار المؤلفين</button>
+          <button onclick="openTab(event,'funding')">💰 الإفصاح عن التمويل</button>
+          <button onclick="openTab(event,'data')">📂 إتاحة البيانات</button>
+        </div>
+
+        <!-- تضارب المصالح -->
+        <div id="conflict" class="tab-content active">
+          <h3>نموذج تضارب المصالح</h3>
+          <form>
+            <label>عنوان البحث:</label><br>
+            <input type="text" style="width:100%;padding:.4rem"><br><br>
+            <label>أسماء المؤلفين:</label><br>
+            <input type="text" style="width:100%;padding:.4rem"><br><br>
+            <p><input type="checkbox"> لا يوجد تضارب مصالح</p>
+            <p><input type="checkbox"> يوجد تضارب مصالح (يرجى التوضيح):</p>
+            <textarea style="width:100%;height:80px"></textarea><br><br>
+            <label class="file-label">📎 إرفاق نموذج موقع (PDF/Word)
+              <input type="file" accept=".pdf,.doc,.docx">
+            </label>
+          </form>
+        </div>
+
+        <!-- أدوار المؤلفين -->
+        <div id="credit" class="tab-content">
+          <h3>نموذج أدوار المؤلفين (CRediT)</h3>
+          <p>يرجى تحديد المساهمات لكل مؤلف ضمن التصنيفات:</p>
+          <table>
+            <tr><th>الدور (CRediT)</th><th>اسم المؤلف/المساهم</th></tr>
+            <tr><td>Conceptualization</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Methodology</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Investigation</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Formal Analysis</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Writing – Original Draft</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Review & Editing</td><td><input type="text" style="width:100%"></td></tr>
+            <tr><td>Funding Acquisition</td><td><input type="text" style="width:100%"></td></tr>
+          </table><br>
+          <label class="file-label">📎 إرفاق جدول رسمي (PDF/Word)
+            <input type="file" accept=".pdf,.doc,.docx">
+          </label>
+        </div>
+
+        <!-- التمويل -->
+        <div id="funding" class="tab-content">
+          <h3>نموذج الإفصاح عن التمويل</h3>
+          <form>
+            <label>عنوان البحث:</label><br>
+            <input type="text" style="width:100%;padding:.4rem"><br><br>
+            <p><input type="checkbox"> لا يوجد تمويل</p>
+            <p><input type="checkbox"> يوجد تمويل من الجهة التالية:</p>
+            <input type="text" placeholder="اسم الجهة الممولة" style="width:100%;padding:.4rem"><br><br>
+            <label class="file-label">📎 إرفاق مستند التمويل (PDF/Word)
+              <input type="file" accept=".pdf,.doc,.docx">
+            </label>
+          </form>
+        </div>
+
+        <!-- البيانات -->
+        <div id="data" class="tab-content">
+          <h3>نموذج إتاحة البيانات</h3>
+          <form>
+            <label>عنوان البحث:</label><br>
+            <input type="text" style="width:100%;padding:.4rem"><br><br>
+            <p><input type="checkbox"> متاحة في مستودع عام (DOI/رابط):</p>
+            <input type="text" placeholder="رابط المستودع/DOI" style="width:100%;padding:.4rem"><br><br>
+            <p><input type="checkbox"> متاحة عند الطلب</p>
+            <p><input type="checkbox"> غير متاحة (يرجى توضيح الأسباب):</p>
+            <textarea style="width:100%;height:80px"></textarea><br><br>
+            <label class="file-label">📎 إرفاق مستند البيانات (PDF/Word)
+              <input type="file" accept=".pdf,.doc,.docx">
+            </label>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>© 2025 مجلة البحوث العلمية البحرية – جميع الحقوق محفوظة</footer>
+
+<script>
+  // عرض الغلاف أولاً
+  document.getElementById("cover").style.display="flex";
+  document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+  function showSection(event,id){
+    event.preventDefault();
+    document.getElementById("cover").style.display="none";
+    document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+    document.querySelectorAll("nav a").forEach(a=>a.classList.remove("active"));
+    event.target.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  // تبويبات الملحق
+  function openTab(event,tabId){
+    document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
+    document.querySelectorAll(".tab-buttons button").forEach(b=>b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    event.currentTarget.classList.add("active");
+  }
+</script>
+
+</body>
+</html>
